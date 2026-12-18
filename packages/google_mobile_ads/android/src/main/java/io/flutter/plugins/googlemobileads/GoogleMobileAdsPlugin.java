@@ -329,11 +329,8 @@ public class GoogleMobileAdsPlugin implements FlutterPlugin, ActivityAware, Meth
       }
       return;
     }
-    // Use activity as context if available.
-    Context context =
-        (instanceManager.getActivity() != null)
-            ? instanceManager.getActivity()
-            : pluginBinding.getApplicationContext();
+
+    Context context = pluginBinding.getApplicationContext();
     switch (call.method) {
       case "_init":
         // Internal init. This is necessary to cleanup state on hot restart.
